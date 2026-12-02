@@ -6,10 +6,11 @@ const DISPLAY = "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif"
 const BODY = "var(--font-geist-sans), sans-serif"
 
 const socials = [
-  { label: 'Instagram', href: '#' },
-  { label: 'LinkedIn',  href: '#' }, // TODO: add LinkedIn URL
+  { label: 'Threads',   href: 'https://www.threads.com/@enhanccee' },
+  { label: 'Instagram', href: 'https://www.instagram.com/enhanccee?psln=MWw4NTlxdzkzNmJrMQ==' },
+  { label: 'LinkedIn',  href: 'https://www.linkedin.com/company/enhanccee/' },
+  { label: 'Facebook',  href: 'https://www.facebook.com/share/195CcxCKam/' },
   { label: 'WhatsApp',  href: 'https://wa.me/917891368868' },
-  { label: 'Behance',   href: '#' }, // TODO: add Behance URL
 ]
 
 const mainPages = [
@@ -79,7 +80,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         <div style={{ height: 1, background: 'rgba(255,255,255,.08)' }} />
 
         {/* Social pills */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '.75rem', padding: '2.5rem 0' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '.75rem', padding: '2.5rem 0' }}>
           {socials.map((s) => (
             <a
               key={s.label}

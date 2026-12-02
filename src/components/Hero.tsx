@@ -81,13 +81,19 @@ export default function Hero() {
           transition={{ delay: 0.8 }}
           className="flex flex-col gap-3 px-6"
         >
-          {["IG", "in", "Be"].map((s) => (
+          {[
+            { label: "IG", href: "https://www.instagram.com/enhanccee?psln=MWw4NTlxdzkzNmJrMQ==" },
+            { label: "in", href: "https://www.linkedin.com/company/enhanccee/" },
+            { label: "Th", href: "https://www.threads.com/@enhanccee" },
+          ].map((s) => (
             <Link
-              key={s}
-              href="#"
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center text-[10px] font-bold text-white/50 hover:border-white/50 hover:text-white/80 transition-all"
             >
-              {s}
+              {s.label}
             </Link>
           ))}
         </motion.div>
@@ -127,13 +133,17 @@ export default function Hero() {
           transition={{ delay: 0.8 }}
           className="flex flex-col gap-3 px-6"
         >
-          {["Dr", "◎"].map((s) => (
+          {[
+            { label: "Fb", href: "https://www.facebook.com/share/195CcxCKam/" },
+          ].map((s) => (
             <Link
-              key={s}
-              href="#"
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center text-[10px] font-bold text-white/50 hover:border-white/50 hover:text-white/80 transition-all"
             >
-              {s}
+              {s.label}
             </Link>
           ))}
         </motion.div>
