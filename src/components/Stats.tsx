@@ -19,14 +19,15 @@ function Counter({ target, suffix = "" }: { target: number; suffix?: string }) {
     return () => clearInterval(timer);
   }, [inView, target]);
 
-  return <span ref={ref}>{count}{suffix}</span>;
+  const formatted = count >= 1000 ? count.toLocaleString("en-US") : count;
+  return <span ref={ref}>{formatted}{suffix}</span>;
 }
 
 const stats = [
-  { label: "Projects Completed", value: 350, suffix: "+" },
-  { label: "Happy Clients",      value: 1000, suffix: "+" },
-  { label: "Satisfaction Rate",  value: 98,  suffix: "%" },
-  { label: "Years Experience",   value: 5,   suffix: "+" },
+  { label: "Brands Grown",         value: 40,    suffix: "+" },
+  { label: "Keywords Ranked",      value: 3000,  suffix: "+" },
+  { label: "Backlinks Built",      value: 25000, suffix: "+" },
+  { label: "MoM Organic Growth",   value: 10,    suffix: "%" },
 ];
 
 export default function Stats() {

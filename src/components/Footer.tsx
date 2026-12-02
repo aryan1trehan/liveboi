@@ -6,10 +6,10 @@ const DISPLAY = "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif"
 const BODY = "var(--font-geist-sans), sans-serif"
 
 const socials = [
-  { label: 'Facebook',  href: '#' },
-  { label: 'Twitter',   href: '#' },
-  { label: 'Dribbble',  href: '#' },
   { label: 'Instagram', href: '#' },
+  { label: 'LinkedIn',  href: '#' }, // TODO: add LinkedIn URL
+  { label: 'WhatsApp',  href: 'https://wa.me/917891368868' },
+  { label: 'Behance',   href: '#' }, // TODO: add Behance URL
 ]
 
 const mainPages = [
@@ -19,12 +19,12 @@ const mainPages = [
   { label: 'Contact Us',  href: '/contact' },
 ]
 
-export default function Footer() {
+export default function Footer({ cta = true }: { cta?: boolean }) {
   return (
     <footer>
 
       {/* ── PROJECT IN MIND — white section ── */}
-      <div style={{ background: 'transparent', padding: 'clamp(4rem, 12vw, 10rem) clamp(1.5rem, 5vw, 6rem) clamp(3rem, 8vw, 6rem)', textAlign: 'center' }}>
+      {cta && <div style={{ background: 'transparent', padding: 'clamp(4rem, 12vw, 10rem) clamp(1.5rem, 5vw, 6rem) clamp(3rem, 8vw, 6rem)', textAlign: 'center' }}>
         <h2
           style={{
             fontFamily: DISPLAY,
@@ -36,20 +36,20 @@ export default function Footer() {
             color: '#0d0d0d',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '.2em',
+            gap: '0.08em',
             flexWrap: 'wrap',
             justifyContent: 'center',
           }}
         >
-          <span>PR</span>
+          <span>GOT A PR</span>
           <Link
             href="/contact"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: 'clamp(48px, 8vw, 90px)',
-              height: 'clamp(48px, 8vw, 90px)',
+              width: 'clamp(44px, 7.5vw, 86px)',
+              height: 'clamp(44px, 7.5vw, 86px)',
               borderRadius: '50%',
               background: '#0d0d0d',
               color: '#fff',
@@ -65,12 +65,12 @@ export default function Footer() {
               <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </Link>
-          <span>JECT IN MIND?</span>
+          <span>JECT?</span>
         </h2>
         <p style={{ fontFamily: BODY, fontSize: 11, letterSpacing: '.28em', textTransform: 'uppercase', color: 'rgba(0,0,0,.35)', marginTop: '1.5rem' }}>
-          Let&apos;s build something extraordinary together
+          Book a free 30 minute growth audit. Plan in your inbox in 48 hours.
         </p>
-      </div>
+      </div>}
 
       {/* ── Black footer body ── */}
       <div style={{ background: '#0d0d0d', padding: '0 clamp(1.5rem, 5vw, 6rem)' }}>
@@ -123,10 +123,10 @@ export default function Footer() {
             </h3>
             <div style={{ width: 32, height: 1, background: 'rgba(255,255,255,.2)', marginBottom: '1rem' }} />
             <p style={{ fontFamily: BODY, fontSize: '.83rem', lineHeight: 1.75, color: 'rgba(255,255,255,.45)', fontWeight: 300, marginBottom: '1.75rem', maxWidth: 280 }}>
-              A branding studio crafting digital experiences that empower brands to stand out.
+              A brand and growth studio. Branding, UI/UX, web, SEO, and Meta Ads, all under one roof.
             </p>
             <p style={{ fontFamily: BODY, fontSize: 11, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,.5)', marginBottom: '.75rem' }}>
-              Stay in the loop
+              Growth Notes, Monthly
             </p>
             <form
               onSubmit={e => e.preventDefault()}
@@ -209,7 +209,7 @@ export default function Footer() {
               >
                 info@enhanccee.com
               </a>
-              <a href="tel:+917891368868" style={{ fontFamily: BODY, fontSize: '.88rem', color: 'rgba(255,255,255,.6)', textDecoration: 'none', transition: 'color .2s' }}
+              <a href="https://wa.me/917891368868" style={{ fontFamily: BODY, fontSize: '.88rem', color: 'rgba(255,255,255,.6)', textDecoration: 'none', transition: 'color .2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#fff'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,.6)'}
               >

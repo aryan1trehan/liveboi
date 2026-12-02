@@ -35,6 +35,7 @@ const services = [
     disciplines: ['Google Ads', 'Meta Ads', 'Funnel Architecture', 'Creative Strategy', 'ROAS Optimisation', 'Attribution'],
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85&fit=crop',
     imageSide: 'right' as const,
+    exploreUrl: 'https://meta.enhanccee.com/',
   },
   {
     num: '02',
@@ -45,6 +46,7 @@ const services = [
     disciplines: ['Technical SEO', 'Content Strategy', 'Link Authority', 'Keyword Intelligence', 'Core Web Vitals', 'Analytics'],
     image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&q=85&fit=crop',
     imageSide: 'left' as const,
+    exploreUrl: 'https://seo.enhanccee.com/',
   },
   {
     num: '03',
@@ -260,12 +262,12 @@ export default function ServicesPage() {
 
       </main>
 
-      <Footer />
+      <Footer cta={false} />
     </>
   )
 }
 
-function ContentBlock({ svc }: { svc: typeof services[0] }) {
+function ContentBlock({ svc }: { svc: (typeof services)[number] }) {
   return (
     <div style={{ width: '100%' }}>
       <FadeIn>
@@ -306,7 +308,12 @@ function ContentBlock({ svc }: { svc: typeof services[0] }) {
       </FadeIn>
 
       <FadeIn delay={340}>
-        <Link href="/contact" className="svc-explore">
+        <Link
+          href={svc.exploreUrl ?? '/contact'}
+          target={svc.exploreUrl ? '_blank' : undefined}
+          rel={svc.exploreUrl ? 'noopener noreferrer' : undefined}
+          className="svc-explore"
+        >
           Explore this discipline <span style={{ fontSize: '1rem' }}>→</span>
         </Link>
       </FadeIn>

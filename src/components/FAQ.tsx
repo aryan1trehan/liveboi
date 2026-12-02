@@ -4,24 +4,24 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const faqs = [
   {
-    q: "What services do you offer?",
-    a: "We offer a full spectrum of branding services including SEO, Meta Ads, Social Media Marketing, Web Development, Branding, and UI/UX Design. Our team handles everything from initial strategy to final execution.",
+    q: "What does Enhanccee actually do?",
+    a: "We build brands and then grow them. Branding and UI/UX to make you look the part, websites that convert, and SEO, AEO, GEO, Meta Ads and social to bring in buyers. One team, one plan.",
   },
   {
-    q: "How long does a project take?",
-    a: "Project timelines vary depending on scope, but most branding projects are completed within 4–6 weeks from concept to delivery.",
+    q: "How long until we see results?",
+    a: "Meta Ads give you real data in 2 to 3 weeks. SEO usually shows clear movement in 3 to 4 months and compounds from there. Websites ship in 3 to 6 weeks depending on scope.",
   },
   {
-    q: "Do you work with all industries?",
-    a: "Absolutely. We've worked with clients across tech, fashion, hospitality, wellness, finance, and more. Our process adapts to any industry and business size.",
+    q: "Do you work with brands in my industry?",
+    a: "We've worked across fashion, jewellery, consumer tech, health, food, finance, and B2B manufacturing, for brands in India and abroad. If you sell something people search for, we can help.",
   },
   {
-    q: "Can you customize my package?",
-    a: "Yes — every project is tailored to your specific needs and goals. We start with a discovery session to understand your brand before crafting a custom solution.",
+    q: "Can I pick only the services I need?",
+    a: "Yes. Most clients start with one channel, see it work, then add more. Every plan is built around your goals and budget, not a fixed package.",
   },
   {
     q: "How do we get started?",
-    a: "Click 'Contact Us' and fill out our brief form. We'll schedule an introductory call within 24 hours to discuss your project and the best path forward.",
+    a: "Book a free 30 minute call. We'll audit where you stand today and send a clear plan with costs within 48 hours. No lock-in to start.",
   },
 ];
 
@@ -170,7 +170,8 @@ export default function FAQ() {
             }}
           >
             <div className="w-full h-full flex items-end p-6">
-              <p className="text-white/15 text-xs uppercase tracking-widest">Your photo here</p>
+              {/* TODO: add founder photo as <img> here */}
+              <p className="text-white/15 text-xs uppercase tracking-widest">Aryan Trehan, Founder</p>
             </div>
           </div>
 
@@ -192,7 +193,7 @@ export default function FAQ() {
                 className="flex items-center justify-center w-full px-8 py-5 rounded-full text-black font-black tracking-widest uppercase text-sm"
                 style={{ background: "#ffffff" }}
               >
-                ASK A QUESTION
+                BOOK A FREE CALL
               </motion.a>
             </div>
           </div>

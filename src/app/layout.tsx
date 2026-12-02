@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Fraunces } from "next/font/google";
 import { Barlow_Condensed, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
@@ -22,9 +22,16 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+});
+
 export const metadata: Metadata = {
-  title: "Enhanccee — Designing Your Digital World",
-  description: "A branding studio crafting digital experiences that empower brands to stand out.",
+  title: "Enhanccee | Brand & Growth Studio",
+  description: "Enhanccee builds brands and grows them. Branding, UI/UX, web, SEO, AEO and Meta Ads under one roof for D2C and B2B brands.",
 };
 
 export default function RootLayout({
@@ -33,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${barlowCondensed.variable} ${cormorant.variable} h-full antialiased`}>
+    <html lang="en" className={`${geist.variable} ${barlowCondensed.variable} ${cormorant.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#0d0d0d] text-white">{children}</body>
     </html>
   );

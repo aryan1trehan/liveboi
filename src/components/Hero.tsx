@@ -1,35 +1,9 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-const services = ["BRAND STRATEGY", "VISUAL IDENTITY", "WEBSITE DESIGN", "BRAND CONSULTING"];
-
-// 3 placeholder image styles cycling — swap for real <img> srcs when available
-const IMG_STYLES = [
-  {
-    background: "linear-gradient(160deg, #d9b89c 0%, #b07355 50%, #7a4a35 100%)",
-    label: "Floral portrait",
-  },
-  {
-    background: "linear-gradient(160deg, #9eaab8 0%, #6a7a8a 50%, #3a4a5a 100%)",
-    label: "Studio portrait",
-  },
-  {
-    background: "linear-gradient(160deg, #c8bda8 0%, #a09080 50%, #706050 100%)",
-    label: "Object study",
-  },
-];
-
-interface CursorCard {
-  id: number;
-  x: number;
-  y: number;
-  imgIdx: number;
-  rotation: number;
-  offsetX: number;
-  offsetY: number;
-}
+const services = ["BRANDING", "UI/UX", "WEB DEV", "SEO", "META ADS"];
 
 export default function Hero() {
   // ── Services ticker ──────────────────────────────────────────────
@@ -39,44 +13,12 @@ export default function Hero() {
     return () => clearInterval(t);
   }, []);
 
-  // ── Cursor image cards ────────────────────────────────────────────
-  const [cards, setCards] = useState<CursorCard[]>([]);
-  const cardIdRef = useRef(0);
-  const imgIdxRef = useRef(0);
-  const lastSpawnRef = useRef(0);
   const sectionRef = useRef<HTMLElement>(null);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    const now = Date.now();
-    if (now - lastSpawnRef.current < 120) return; // throttle
-    lastSpawnRef.current = now;
-
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const imgIdx = imgIdxRef.current % 3;
-    imgIdxRef.current++;
-
-    const id = cardIdRef.current++;
-    const rotation = (Math.random() - 0.5) * 18;
-    const offsetX = (Math.random() - 0.5) * 60;
-    const offsetY = (Math.random() - 0.5) * 60;
-
-    setCards((prev) => [...prev.slice(-6), { id, x, y, imgIdx, rotation, offsetX, offsetY }]);
-
-    // Remove card after 1.2s
-    setTimeout(() => {
-      setCards((prev) => prev.filter((c) => c.id !== id));
-    }, 1200);
-  }, []);
 
   return (
     <section
       ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      className="enh-glow enh-glow-hero relative flex flex-col overflow-hidden bg-[#080808] cursor-none"
+      className="enh-glow enh-glow-hero relative flex flex-col overflow-hidden bg-[#080808]"
       style={{ minHeight: "calc(100vh - 12px)", borderRadius: "20px" }}
     >
       {/* ── Angular moving background ──────────────────────────── */}
@@ -108,32 +50,6 @@ export default function Hero() {
             "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 20%, rgba(8,8,8,0.55) 70%, rgba(8,8,8,0.95) 100%)",
         }}
       />
-
-      {/* ── Cursor image cards ───────────────────────────────────── */}
-      <div className="absolute inset-0 pointer-events-none z-30">
-        <AnimatePresence>
-          {cards.map((card) => (
-            <motion.div
-              key={card.id}
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8, y: -20 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="absolute w-[140px] h-[190px] rounded-xl overflow-hidden shadow-2xl shadow-black/60"
-              style={{
-                left: card.x + card.offsetX - 70,
-                top: card.y + card.offsetY - 95,
-                rotate: card.rotation,
-                background: IMG_STYLES[card.imgIdx].background,
-              }}
-            >
-              {/* Inner texture */}
-              <div className="absolute inset-0 bg-white/5" />
-              <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
 
       {/* ── ® badge ─────────────────────────────────────────────── */}
       <div className="absolute left-1/2 top-[28%] -translate-x-1/2 z-20 pointer-events-none">
@@ -184,7 +100,7 @@ export default function Hero() {
             transition={{ delay: 0.7 }}
             className="text-white/55 text-sm tracking-widest text-center"
           >
-            Designing Your Digital World
+            Built to stand out. Built to grow.
           </motion.p>
 
           {/* Services one-at-a-time vertical ticker */}

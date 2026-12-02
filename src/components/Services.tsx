@@ -6,42 +6,32 @@ const services = [
   {
     num: "01",
     title: "SEO",
-    desc: "Ranking your business at the top of search results to drive organic traffic and long-term growth.",
+    desc: "Rank on Google and get named in ChatGPT and Gemini answers too. SEO, AEO and GEO in one plan.",
     imgBg: "linear-gradient(135deg, #0f3460 0%, #1a5276 50%, #117a8b 100%)",
+    href: "https://seo.enhanccee.com/",
   },
   {
     num: "02",
     title: "Meta Ads",
-    desc: "Data-driven paid campaigns on Facebook and Instagram that convert audiences into paying customers.",
+    desc: "Facebook and Instagram campaigns built on data, tested fast, and scaled only when the ROAS is there.",
     imgBg: "linear-gradient(135deg, #4a1272 0%, #7d3c98 50%, #9b59b6 100%)",
+    href: "https://meta.enhanccee.com/",
   },
   {
     num: "03",
     title: "Social Media",
-    desc: "Building a consistent brand presence that engages and grows your community across every platform.",
+    desc: "Content calendars, Reels, and a consistent voice that turns followers into a community that buys.",
     imgBg: "linear-gradient(135deg, #7b241c 0%, #c0392b 50%, #e74c3c 100%)",
   },
   {
     num: "04",
-    title: "Web Dev",
-    desc: "Fast, beautiful websites built to perform — from sleek landing pages to full e-commerce experiences.",
-    imgBg: "linear-gradient(135deg, #1a5632 0%, #27ae60 50%, #2ecc71 100%)",
-  },
-  {
-    num: "05",
     title: "Branding",
-    desc: "Crafting a distinctive identity that captures who you are and resonates deeply with your audience.",
+    desc: "Identity, positioning, and visuals that make you look like the category leader before you are one.",
     imgBg: "linear-gradient(135deg, #6e2f0a 0%, #d68910 50%, #f39c12 100%)",
-  },
-  {
-    num: "06",
-    title: "UI/UX Design",
-    desc: "Designing intuitive digital experiences that delight users and drive meaningful engagement.",
-    imgBg: "linear-gradient(135deg, #1a3a5c 0%, #2471a3 50%, #3498db 100%)",
   },
 ];
 
-function ServiceRow({ s, i }: { s: (typeof services)[0]; i: number }) {
+function ServiceRow({ s, i }: { s: (typeof services)[0] & { href?: string }; i: number }) {
   const [hovered, setHovered] = useState(false);
   const rowRef = useRef<HTMLDivElement>(null);
 
@@ -102,6 +92,17 @@ function ServiceRow({ s, i }: { s: (typeof services)[0]; i: number }) {
           zIndex: 30,
         }}
       >
+        {/* Clickable overlay for rows with a href */}
+        {s.href && (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ position: "absolute", inset: 0, zIndex: 40 }}
+            aria-label={`Learn more about ${s.title}`}
+          />
+        )}
+
         {/* Number — faster fade-in, slightly ahead of the row */}
         <motion.span
           className="text-sm text-white/25 font-mono self-start pt-4 tabular-nums"

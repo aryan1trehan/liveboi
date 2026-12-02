@@ -3,15 +3,13 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import Link from "next/link";
 
-// Split into lines so each line rises independently
+// "__UNFAIR__" is a sentinel — renders as "unfair" in Fraunces italic
+// "ADVANTAGE." has the period in #081b1b
 const lines = [
-  ["WE", "DESIGN", "DIGITAL", "EXPERIENCES"],
-  ["THAT", "EMPOWER", "▌▌▌▌▌▌▌▌▌", "BRANDS", "TO"],
-  ["STAND", "OUT", "AND", "ENGAGE", "THEIR"],
-  ["AUDIENCES™."],
+  ["NOT", "JUST", "ANOTHER", "AGENCY."],
+  ["AN", "__UNFAIR__", "ADVANTAGE."],
 ];
 
-// Flatten to words with their line index for scroll offset calc
 const allWords: { word: string; line: number; idx: number }[] = [];
 let globalIdx = 0;
 lines.forEach((line, li) => {
@@ -22,39 +20,47 @@ lines.forEach((line, li) => {
 });
 const totalWords = allWords.length;
 
-function Word({
-  word,
-  progress,
-  globalIdx,
-  totalWords,
-}: {
-  word: string;
-  progress: MotionValue<number>;
-  globalIdx: number;
-  totalWords: number;
-}) {
-  const start = (globalIdx / totalWords) * 0.9;
-  const end = start + 0.12;
+const services = ["BRANDING", "SEO", "AEO", "GEO", "META ADS", "SOCIAL"];
 
-  const color = useTransform(
-    progress,
-    [Math.max(0, start - 0.05), end],
-    ["#cccccc", "#111111"]
-  );
+// ── Word ────────────────────────────────────────────────────────────────────
+function Word({ word }: { word: string }) {
+  if (word === "__UNFAIR__") {
+    return (
+      <span
+        style={{
+          fontFamily: "var(--font-fraunces), Georgia, serif",
+          fontStyle: "italic",
+          fontWeight: 400,
+          color: "#081b1b",
+          fontSize: "1.08em",
+          letterSpacing: 0,
+          textTransform: "none",
+          display: "inline-block",
+          marginRight: "0.12em",
+          verticalAlign: "baseline",
+        }}
+      >
+        unfair{" "}
+      </span>
+    );
+  }
 
-  const isBarcode = word === "▌▌▌▌▌▌▌▌▌";
+  if (word === "ADVANTAGE.") {
+    return (
+      <span style={{ color: "#0b0b0b", display: "inline-block", marginRight: "0.15em" }}>
+        ADVANTAGE<span style={{ color: "#081b1b" }}>.</span>{" "}
+      </span>
+    );
+  }
 
   return (
-    <motion.span
-      style={{ color }}
-      className={`inline-block ${isBarcode ? "tracking-[-0.12em] opacity-80 text-[0.65em] align-middle mx-1" : "mr-[0.15em]"}`}
-    >
-      {word}
-      {!isBarcode && " "}
-    </motion.span>
+    <span style={{ color: "#0b0b0b", display: "inline-block", marginRight: "0.15em" }}>
+      {word}{" "}
+    </span>
   );
 }
 
+// ── Line (scroll-driven rise) ────────────────────────────────────────────────
 function Line({
   words,
   lineIdx,
@@ -66,7 +72,6 @@ function Line({
   progress: MotionValue<number>;
   startProgress: number;
 }) {
-  // Rise: each line starts 80px below and rises to 0, synced with scroll
   const y = useTransform(
     progress,
     [Math.max(0, startProgress - 0.05), startProgress + 0.18],
@@ -82,87 +87,117 @@ function Line({
     <div className="overflow-hidden">
       <motion.div style={{ y, opacity }}>
         {words.map((w) => (
-          <Word
-            key={`${lineIdx}-${w.word}-${w.idx}`}
-            word={w.word}
-            progress={progress}
-            globalIdx={w.idx}
-            totalWords={totalWords}
-          />
+          <Word key={`${lineIdx}-${w.word}-${w.idx}`} word={w.word} />
         ))}
       </motion.div>
     </div>
   );
 }
 
+// ── Section ─────────────────────────────────────────────────────────────────
 export default function Mission() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.9", "end 0.3"],
+    offset: ["start 0.95", "end 0.1"],
   });
 
   return (
     <section
       ref={containerRef}
-      className="bg-[#f0f0f0] py-20 md:py-32 px-6 md:px-10"
+      className="bg-[#f0f0f0] py-10 md:py-16 px-6 md:px-10"
     >
       <div className="max-w-[1200px] mx-auto">
-        {/* Top label row */}
-        <div className="flex items-center gap-3 mb-10 md:mb-14">
-          <span className="text-black/40 text-base">✦</span>
-          <p className="text-[11px] tracking-[0.28em] text-black/35 uppercase font-medium">
-            Driven by Design — Drive
-          </p>
+
+        {/* ── Meta row ── */}
+        <div
+          className="flex items-center justify-between mb-6 md:mb-8"
+          style={{
+            fontSize: 11,
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            color: "#6b6b6b",
+          }}
+        >
+          <span>
+            <span style={{ color: "#081b1b" }}>✦</span> (02) THE STUDIO
+          </span>
+          <span>EST. JAIPUR · 40+ BRANDS</span>
         </div>
 
-        {/* Two-column layout: empty left gutter + main content */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-8 md:gap-0">
-          {/* Left spacer — matches the original's empty left column */}
-          <div />
+        {/* ── Headline ── */}
+        <h2
+          className="leading-[1.0]"
+          style={{
+            fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
+            fontWeight: 800,
+            fontSize: "clamp(40px, 7.5vw, 100px)",
+            letterSpacing: "-0.01em",
+            margin: 0,
+          }}
+        >
+          {lines.map((_, li) => {
+            const lineStart = (allWords.findIndex((w) => w.line === li) / totalWords) * 0.35;
+            const wordsForLine = allWords.filter((w) => w.line === li);
+            return (
+              <Line
+                key={li}
+                words={wordsForLine}
+                lineIdx={li}
+                progress={scrollYProgress}
+                startProgress={lineStart}
+              />
+            );
+          })}
+        </h2>
 
-          {/* Right: headline + body + CTAs */}
+        {/* ── Divider ── */}
+        <div
+          style={{
+            height: 1,
+            background: "rgba(11,11,11,0.15)",
+            margin: "clamp(1.25rem, 2.5vw, 2rem) 0",
+          }}
+        />
+
+        {/* ── Bottom grid: services left, copy + buttons right ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-end">
+
+          {/* Left — services list */}
           <div>
-            {/* Scroll-rise + fill headline */}
-            <h2
-              className="mb-10 md:mb-12 leading-[1.0]"
+            {services.map((s) => (
+              <p
+                key={s}
+                style={{
+                  fontSize: 11,
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: "#6b6b6b",
+                  lineHeight: 2.2,
+                  margin: 0,
+                }}
+              >
+                {s}
+              </p>
+            ))}
+          </div>
+
+          {/* Right — paragraph + buttons */}
+          <div className="flex flex-col gap-7">
+            <p
               style={{
-                fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(40px, 7.5vw, 100px)",
-                letterSpacing: "-0.01em",
+                fontSize: "clamp(15px, 1.2vw, 18px)",
+                lineHeight: 1.55,
+                color: "#2a2a2a",
+                maxWidth: "32rem",
+                margin: 0,
               }}
             >
-              {lines.map((lineWords, li) => {
-                const lineStart = (allWords.findIndex((w) => w.line === li) / totalWords) * 0.75;
-                const wordsForLine = allWords.filter((w) => w.line === li);
-                return (
-                  <Line
-                    key={li}
-                    words={wordsForLine}
-                    lineIdx={li}
-                    progress={scrollYProgress}
-                    startProgress={lineStart}
-                  />
-                );
-              })}
-            </h2>
+              Strategy, design and performance under one roof. Built for brands
+              that refuse to blend in.
+            </p>
 
-            {/* Body copy */}
-            <motion.p
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7 }}
-              className="text-black/60 text-[15px] leading-relaxed max-w-[380px] mb-10"
-            >
-              By combining strategy, design, and technology, we transform ideas
-              into meaningful digital experiences. Our work blends imagination
-              with precision to create bold outcomes that drive growth.
-            </motion.p>
-
-            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -181,12 +216,14 @@ export default function Mission() {
                 href="/contact"
                 className="flex items-center gap-1.5 text-[13px] font-bold text-black hover:text-black/50 transition-colors tracking-widest uppercase"
               >
-                Contact Us
+                Let&apos;s Talk
                 <span className="text-base">↗</span>
               </Link>
             </motion.div>
           </div>
+
         </div>
+
       </div>
     </section>
   );

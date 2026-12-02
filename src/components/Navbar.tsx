@@ -195,7 +195,7 @@ export default function Navbar() {
               ENHANCCEE ®
             </Link>
             <span className="hidden sm:block text-white/35 text-[10px] tracking-[0.28em] uppercase font-medium">
-              Branding Studio
+              Brand &amp; Growth Studio
             </span>
           </div>
 

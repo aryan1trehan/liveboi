@@ -4,33 +4,38 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 
 const testimonials = [
   {
-    name: "Emma Waltz",
-    role: "CEO, Nova Labs",
+    name: "Chandan",
+    designation: "Owner",
+    company: "Dicasa",
     rating: 5.0,
     text: "Working with Enhanccee transformed our online presence. We saw immediate gains in visibility and brand recognition within the first month. Their strategic approach is unmatched.",
   },
   {
-    name: "Emily Carter",
-    role: "Marketing Director, Pixel Co",
-    rating: 4.9,
+    name: "Khusal",
+    designation: "CEO",
+    company: "Rangat",
+    rating: 5.0,
+    text: "Jaipur's most searched ethnic wear brand — that is what GA4 is telling us now. Enhanccee made it happen with a system, not just content.",
+  },
+  {
+    name: "Neha",
+    designation: "Owner",
+    company: "Floristry",
+    rating: 5.0,
     text: "The team brought fresh, innovative ideas that perfectly captured our brand essence. Their creative solutions exceeded our expectations and our customers love the new identity.",
   },
   {
-    name: "James Lawson",
-    role: "Founder, Arc Digital",
-    rating: 5.0,
-    text: "Enhanccee delivered an identity system that's both beautiful and functional. They understood our vision from day one and brought it to life with remarkable precision.",
-  },
-  {
-    name: "Sarah Mitchell",
-    role: "CMO, Wave Media",
+    name: "Akshita",
+    designation: "CEO",
+    company: "Outro",
     rating: 5.0,
     text: "From strategy to execution, Enhanccee was a reliable partner at every step. Their professionalism and expertise made the entire rebranding process smooth and enjoyable.",
   },
   {
-    name: "Daniel Roberts",
-    role: "Director, Orbit Brand",
-    rating: 4.9,
+    name: "Nitin Arora",
+    designation: "Owner",
+    company: "Vako",
+    rating: 5.0,
     text: "The quality of work is exceptional. Every detail was carefully considered, and the final result is a brand that truly represents who we are and where we're going.",
   },
 ];
@@ -153,11 +158,8 @@ export default function Testimonials() {
                   className="rounded-2xl p-6"
                   style={{ background: "#e4e4e4", border: "1px solid rgba(0,0,0,0.06)" }}
                 >
-                  <div className="w-11 h-11 rounded-full bg-black/10 flex items-center justify-center mb-4 text-base font-black text-black/50">
-                    {t.name[0]}
-                  </div>
                   <p className="font-bold text-black text-base">{t.name}</p>
-                  <p className="text-black/40 text-sm">{t.role}</p>
+                  <p className="text-black/40 text-sm">{t.designation}, {t.company}</p>
                 </div>
 
                 {/* Nav controls */}
