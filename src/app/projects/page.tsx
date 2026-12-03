@@ -26,84 +26,109 @@ function FadeIn({ children, delay = 0, style = {} }: { children: React.ReactNode
 
 const projects = [
   {
-    id: 'nova-labs',
-    title: 'Nova Labs',
-    category: 'Brand Identity',
-    year: '2026',
-    tags: ['Branding', 'Web Design'],
-    goal: 'Reposition Nova Labs from a niche tech startup into a recognisable consumer brand with a visual identity that could scale across digital and physical touchpoints.',
-    result: 'A complete brand system — logotype, colour palette, typography, and motion language — that increased their Series A raise by 40% and grew organic traffic by 220% within 6 months.',
-    image1: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&q=85&fit=crop',
-    image2: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=85&fit=crop',
+    id: 'boat',
+    title: 'boAt',
+    category: 'Consumer Tech · SEO',
+    year: '2024',
+    tags: ['SEO', 'Content'],
+    goal: 'Compete with global audio giants on organic search and win high-intent, non-brand category terms at scale — without increasing ad spend.',
+    result: '+200% non-brand organic traffic in 90 days. 3,500 blogs published, 200 backlinks acquired, 250+ keywords in the top 5.',
+    image1: 'https://cdn.shopify.com/s/files/1/0057/8938/4802/files/About_us_banner.png',
+    image2: 'https://cdn.shopify.com/s/files/1/0057/8938/4802/files/I_Am_A_boathead.jpg',
     featured: true,
   },
   {
-    id: 'arc-digital',
-    title: 'Arc Digital',
-    category: 'Web Development',
-    year: '2025',
-    tags: ['Web Dev', 'UI/UX'],
-    goal: 'Design and build a performance-first website that converts enterprise prospects and communicates technical credibility without sacrificing aesthetic quality.',
-    result: 'A Next.js platform achieving 98 Lighthouse scores, 3.2× increase in qualified leads, and a 55% drop in bounce rate compared to their previous site.',
-    image1: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=85&fit=crop',
-    image2: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=900&q=85&fit=crop',
+    id: 'rangat',
+    title: 'Rangat',
+    category: 'Luxury Ethnic Wear · SEO',
+    year: '2024',
+    tags: ['SEO', 'Meta Ads'],
+    goal: 'Make Rangat Jaipur the most searched ethnic wear brand in its city and grow organic sessions while maintaining 7x peak ROAS on paid.',
+    result: '+23% organic sessions, 19 AI search citations per month, 80 keywords ranked, +6% MoM traffic growth. 7x peak ROAS on Meta.',
+    image1: 'https://rangatjaipur.com/cdn/shop/files/1M2A2357_result.jpg?v=1779593603&width=900',
+    image2: 'https://rangatjaipur.com/cdn/shop/files/4_14132178-e03b-4404-9a9d-128de52b160e_1080x1080.png?v=1748161148',
     featured: true,
   },
   {
-    id: 'pixel-co',
-    title: 'Pixel Co',
-    category: 'Performance Marketing',
+    id: 'astrotalk',
+    title: 'Astrotalk',
+    category: 'Astrology Platform · SEO',
+    year: '2024',
+    tags: ['SEO'],
+    goal: 'Turn organic search into Astrotalk\'s primary acquisition channel and grow domain authority enough to compete on highly contested astrology keywords.',
+    result: '1,200+ keywords ranked, Domain Authority grew to 40, +12% MoM organic growth. Organic is now the brand\'s biggest acquisition channel.',
+    image1: 'https://d1gcna0o0ldu5v.cloudfront.net/fit-in/1662x926/assets/images/tech-team-about-us.webp',
+    image2: 'https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=900&q=85&fit=crop',
+    featured: false,
+  },
+  {
+    id: 'vsure',
+    title: 'V-Sure',
+    category: 'Insurance · Social Media',
     year: '2025',
-    tags: ['Meta Ads', 'SEO'],
-    goal: 'Scale their DTC revenue through paid social and organic search without eroding the premium brand perception they had spent years building.',
-    result: '4.8× ROAS on Meta, 310% growth in organic sessions, and a 28% reduction in customer acquisition cost — all within the first quarter of engagement.',
+    tags: ['Social Media'],
+    goal: 'Build V-Sure\'s social presence from scratch and get the brand in front of founders, CXOs, and investors on platforms where they actually spend time.',
+    result: '3.35L+ total views on Instagram, 33.6K views across 2 viral reels, +15% MoM new followers, grid and visual identity fully set up.',
     image1: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=85&fit=crop',
-    image2: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?w=900&q=85&fit=crop',
+    image2: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=85&fit=crop',
     featured: false,
   },
   {
-    id: 'orbit-brand',
-    title: 'Orbit Brand',
-    category: 'UI/UX Design',
+    id: 'bunai',
+    title: 'Bunai',
+    category: 'Fashion · Branding',
     year: '2024',
-    tags: ['UI/UX', 'Branding'],
-    goal: 'Redesign their SaaS product interface to reduce churn by improving onboarding clarity and making advanced features discoverable without training.',
-    result: 'A design system and interface overhaul that cut time-to-activation by 62%, reduced support tickets by 41%, and lifted NPS from 34 to 71.',
-    image1: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=900&q=85&fit=crop',
-    image2: 'https://images.unsplash.com/photo-1545235617-9465d2a55698?w=900&q=85&fit=crop',
+    tags: ['Branding'],
+    goal: 'Build a visual identity for Bunai that could carry the brand from a local label to a nationally recognised fashion name.',
+    result: 'Complete brand system — identity, typography, art direction and positioning — that underpins every touchpoint of the brand today.',
+    image1: 'https://www.bunai.com/cdn/shop/collections/new_arrival.jpg?v=1705985773',
+    image2: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85&fit=crop',
     featured: false,
   },
   {
-    id: 'wave-media',
-    title: 'Wave Media',
-    category: 'Brand Strategy',
+    id: 'floristry',
+    title: 'Floristry Boutique',
+    category: 'Luxury Retail · Branding',
     year: '2024',
-    tags: ['Branding', 'Strategy'],
-    goal: 'Audit and reposition Wave Media\'s brand architecture across three sub-brands that had grown incoherently and were confusing their target audience.',
-    result: 'A unified brand architecture, new visual language, and positioning framework that simplified their go-to-market and increased inbound inquiries by 190%.',
-    image1: 'https://images.unsplash.com/photo-1493421419110-74f4e85ba126?w=900&q=85&fit=crop',
-    image2: 'https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=900&q=85&fit=crop',
+    tags: ['Branding'],
+    goal: 'Position Floristry Boutique as the premium floral destination in its market with an identity that matched the quality of its arrangements.',
+    result: 'A refined brand identity and digital presence that elevated perception and directly increased average order value.',
+    image1: 'https://floralboutique.in/cdn/shop/files/Floral_Boutique_banner_new_image.webp?v=1773928759&width=900',
+    image2: 'https://floralboutique.in/cdn/shop/files/roses_bg_img.webp?v=1773929282&width=900',
     featured: false,
   },
   {
-    id: 'zenith-saas',
-    title: 'Zenith SaaS',
-    category: 'SaaS Growth',
-    year: '2023',
-    tags: ['SaaS', 'Growth'],
-    goal: 'Build a full-funnel growth system for a B2B SaaS product stuck at $400K ARR despite strong product-market fit — the problem was acquisition and activation, not the product.',
-    result: 'PLG motion, onboarding redesign, and content engine that took them from $400K to $1.4M ARR in 11 months with churn falling from 9% to 3.2%.',
-    image1: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=85&fit=crop',
-    image2: 'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=900&q=85&fit=crop',
+    id: 'outro',
+    title: 'Outro',
+    category: 'D2C · Branding + Growth',
+    year: '2025',
+    tags: ['Branding', 'SEO'],
+    goal: 'Give Outro a brand identity strong enough to stand out in a crowded D2C market and build the organic infrastructure to support long-term growth.',
+    result: 'Brand system delivered and SEO foundation built, with consistent month-on-month organic growth tracking from month one.',
+    image1: 'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=900&q=85&fit=crop',
+    image2: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=900&q=85&fit=crop',
+    featured: false,
+  },
+  {
+    id: 'vako',
+    title: 'Vako',
+    category: 'D2C · Meta Ads',
+    year: '2025',
+    tags: ['Meta Ads'],
+    goal: 'Run profitable Meta campaigns for Vako that could scale without eroding margins, using creative strategy and data-led optimisation.',
+    result: 'Campaigns built and scaled with positive ROAS from month one. Catalogue ads and conversion retargeting performing consistently.',
+    image1: 'https://www.vakovestments.in/cdn/shop/files/VAKO_-46_1x1.jpg?v=1784924816',
+    image2: 'https://www.vakovestments.in/cdn/shop/files/VAKO_-24_1_1x1.webp?v=1747900879',
     featured: false,
   },
 ]
 
-const filters = ['All', 'Branding', 'Web Design', 'UI/UX', 'Marketing', 'Strategy']
+const filters = ['All', 'SEO', 'Meta Ads', 'Social Media', 'Branding']
 
 export default function ProjectsPage() {
   const [active, setActive] = useState('All')
   const featured = projects.filter(p => p.featured)
+  const filtered = active === 'All' ? projects : projects.filter(p => p.tags.includes(active))
 
   return (
     <>
@@ -185,7 +210,7 @@ export default function ProjectsPage() {
 
           <div style={{ position: 'relative', zIndex: 2, maxWidth: 1400, width: '100%', margin: '0 auto' }}>
             <p style={{ fontFamily: BODY, fontSize: 11, letterSpacing: '.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,.3)', marginBottom: '1.5rem', opacity: 0, animation: 'proj-fadeUp .9s ease .3s forwards' }}>
-              ✦ Selected work — 2023–2026
+              ✦ Selected work — 40+ brands
             </p>
 
             <h1 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(4.5rem, 16vw, 16rem)', lineHeight: .88, letterSpacing: '-0.02em', color: '#fff', textTransform: 'uppercase', marginBottom: 'clamp(2rem, 5vw, 4rem)', opacity: 0, animation: 'proj-fadeUp 1.1s ease .5s forwards' }}>
@@ -194,7 +219,7 @@ export default function ProjectsPage() {
 
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem', opacity: 0, animation: 'proj-fadeUp .9s ease .75s forwards' }}>
               <p style={{ fontFamily: BODY, fontSize: 'clamp(.85rem, 2vw, 1rem)', lineHeight: 1.8, color: 'rgba(255,255,255,.45)', maxWidth: 480, fontWeight: 300 }}>
-                Real-world examples of branding, design, and growth work — shaped by context, strategy, and craft.
+                Real results for real brands — SEO, Meta Ads, Social Media and Branding, built for D2C and B2B brands that refuse to blend in.
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}>
                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', display: 'inline-block' }} />
@@ -303,7 +328,7 @@ export default function ProjectsPage() {
 
           {/* Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', gap: '1.25rem' }}>
-            {projects.map((p, i) => (
+            {filtered.map((p, i) => (
               <FadeIn key={p.id} delay={i * 60}>
                 <div className="proj-card">
                   <div style={{ overflow: 'hidden' }}>
