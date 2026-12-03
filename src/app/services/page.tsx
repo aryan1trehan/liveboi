@@ -33,7 +33,7 @@ const services = [
     titleEm: 'Marketing',
     description: 'Capital deployed with surgical precision. Every campaign is a signal-driven system, continuously recalibrated against behavioural data — maximising return on every unit of media spend across every channel we activate.',
     disciplines: ['Google Ads', 'Meta Ads', 'Funnel Architecture', 'Creative Strategy', 'ROAS Optimisation', 'Attribution'],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85&fit=crop',
+    image: '/01-performance.jpg',
     imageSide: 'right' as const,
     exploreUrl: 'https://meta.enhanccee.com/',
   },
@@ -44,7 +44,7 @@ const services = [
     titleEm: 'Optimization',
     description: 'Visibility is permanent infrastructure. We engineer organic authority that compounds — systematic coverage of every high-intent query, technical foundations that perform, and content that positions your brand as the definitive voice in every market you choose to own.',
     disciplines: ['Technical SEO', 'Content Strategy', 'Link Authority', 'Keyword Intelligence', 'Core Web Vitals', 'Analytics'],
-    image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&q=85&fit=crop',
+    image: '/02-seo.jpg',
     imageSide: 'left' as const,
     exploreUrl: 'https://seo.enhanccee.com/',
   },
@@ -55,7 +55,7 @@ const services = [
     titleEm: '& Development',
     description: 'Digital architecture built to perform and persuade. We construct websites where every structural decision serves conversion — technical excellence meeting precise aesthetic vision, assembled with engineering discipline and precision.',
     disciplines: ['Web Design', 'Next.js Engineering', 'CMS Architecture', 'E-Commerce', 'Core Web Vitals', 'Conversion Rate'],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85&fit=crop',
+    image: '/03-web.jpg',
     imageSide: 'right' as const,
   },
   {
@@ -65,7 +65,7 @@ const services = [
     titleEm: 'Design',
     description: 'Interfaces engineered around the precise geometry of human behaviour. We design experiences that feel inevitable — every transition, every gesture, every micro-moment considered against the psychology of the person using it.',
     disciplines: ['UX Research', 'Interface Design', 'Prototyping', 'Motion Design', 'Design Systems', 'Usability Testing'],
-    image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=1200&q=85&fit=crop',
+    image: '/04-uiux.jpg',
     imageSide: 'left' as const,
   },
   {
@@ -75,7 +75,7 @@ const services = [
     titleEm: '& Identity',
     description: 'Before anything is built, the signal must be precise. We architect brand identities that carry cultural weight — visual languages that outlast trends, narrative systems that hold meaning, and positioning that separates you by design.',
     disciplines: ['Brand Strategy', 'Visual Identity', 'Logotype', 'Brand Voice', 'Positioning', 'Guidelines'],
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=85&fit=crop',
+    image: '/05-branding.jpg',
     imageSide: 'right' as const,
   },
   {
@@ -85,7 +85,7 @@ const services = [
     titleEm: 'Systems',
     description: 'Growth infrastructure designed for software companies. We engineer the full SaaS funnel — from initial acquisition through activation, retention, and expansion — using compounding system logic, not one-off campaigns that spike and fade.',
     disciplines: ['PLG Strategy', 'Onboarding', 'Churn Reduction', 'MRR Growth', 'Product Marketing', 'NRR Optimisation'],
-    image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1200&q=85&fit=crop',
+    image: '/06-saas.jpg',
     imageSide: 'left' as const,
   },
 ]
