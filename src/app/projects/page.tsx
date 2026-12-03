@@ -57,8 +57,8 @@ const projects = [
     tags: ['SEO'],
     goal: 'Turn organic search into Astrotalk\'s primary acquisition channel and grow domain authority enough to compete on highly contested astrology keywords.',
     result: '1,200+ keywords ranked, Domain Authority grew to 40, +12% MoM organic growth. Organic is now the brand\'s biggest acquisition channel.',
-    image1: 'https://d1gcna0o0ldu5v.cloudfront.net/fit-in/1662x926/assets/images/tech-team-about-us.webp',
-    image2: 'https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=900&q=85&fit=crop',
+    image1: '/astrotalk-hero.webp',
+    image2: '/astrotalk-hero.webp',
     featured: false,
   },
   {
