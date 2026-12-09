@@ -33,7 +33,8 @@ const services = [
     titleEm: 'Marketing',
     description: 'Capital deployed with surgical precision. Every campaign is a signal-driven system, continuously recalibrated against behavioural data — maximising return on every unit of media spend across every channel we activate.',
     disciplines: ['Google Ads', 'Meta Ads', 'Funnel Architecture', 'Creative Strategy', 'ROAS Optimisation', 'Attribution'],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85&fit=crop',
+    image: '/01-performance.jpg',
+    imgPosition: 'center bottom',
     imageSide: 'right' as const,
     exploreUrl: 'https://meta.enhanccee.com/',
   },
@@ -44,7 +45,8 @@ const services = [
     titleEm: 'Optimization',
     description: 'Visibility is permanent infrastructure. We engineer organic authority that compounds — systematic coverage of every high-intent query, technical foundations that perform, and content that positions your brand as the definitive voice in every market you choose to own.',
     disciplines: ['Technical SEO', 'Content Strategy', 'Link Authority', 'Keyword Intelligence', 'Core Web Vitals', 'Analytics'],
-    image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&q=85&fit=crop',
+    image: '/02-seo.jpg',
+    imgPosition: 'center top',
     imageSide: 'left' as const,
     exploreUrl: 'https://seo.enhanccee.com/',
   },
@@ -55,7 +57,7 @@ const services = [
     titleEm: '& Development',
     description: 'Digital architecture built to perform and persuade. We construct websites where every structural decision serves conversion — technical excellence meeting precise aesthetic vision, assembled with engineering discipline and precision.',
     disciplines: ['Web Design', 'Next.js Engineering', 'CMS Architecture', 'E-Commerce', 'Core Web Vitals', 'Conversion Rate'],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85&fit=crop',
+    image: '/03-web.jpg',
     imageSide: 'right' as const,
   },
   {
@@ -65,7 +67,7 @@ const services = [
     titleEm: 'Design',
     description: 'Interfaces engineered around the precise geometry of human behaviour. We design experiences that feel inevitable — every transition, every gesture, every micro-moment considered against the psychology of the person using it.',
     disciplines: ['UX Research', 'Interface Design', 'Prototyping', 'Motion Design', 'Design Systems', 'Usability Testing'],
-    image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=1200&q=85&fit=crop',
+    image: '/04-uiux.jpg',
     imageSide: 'left' as const,
   },
   {
@@ -75,7 +77,7 @@ const services = [
     titleEm: '& Identity',
     description: 'Before anything is built, the signal must be precise. We architect brand identities that carry cultural weight — visual languages that outlast trends, narrative systems that hold meaning, and positioning that separates you by design.',
     disciplines: ['Brand Strategy', 'Visual Identity', 'Logotype', 'Brand Voice', 'Positioning', 'Guidelines'],
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=85&fit=crop',
+    image: '/05-branding.jpg',
     imageSide: 'right' as const,
   },
   {
@@ -85,7 +87,7 @@ const services = [
     titleEm: 'Systems',
     description: 'Growth infrastructure designed for software companies. We engineer the full SaaS funnel — from initial acquisition through activation, retention, and expansion — using compounding system logic, not one-off campaigns that spike and fade.',
     disciplines: ['PLG Strategy', 'Onboarding', 'Churn Reduction', 'MRR Growth', 'Product Marketing', 'NRR Optimisation'],
-    image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1200&q=85&fit=crop',
+    image: '/06-saas.jpg',
     imageSide: 'left' as const,
   },
 ]
@@ -133,16 +135,17 @@ export default function ServicesPage() {
           min-height: min(52vh, 420px);
         }
         .svc-img img {
-          width:100%; height:100%; object-fit:cover; display:block;
+          position: absolute; inset: 0;
+          width:100%; height:100%; object-fit:cover; object-position: center center; display:block;
           transition: transform 8s ease;
           filter: brightness(.55) saturate(.7);
         }
         .svc-img:hover img { transform: scale(1.04); }
         .svc-content {
-          padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+          padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) clamp(6rem, 12vw, 10rem);
           display: flex;
           flex-direction: column;
-          justify-content: center;
+          justify-content: flex-start;
         }
         @media (min-width: 768px) {
           .svc-grid { grid-template-columns: 1fr 1fr; min-height: 80vh; }
@@ -204,12 +207,12 @@ export default function ServicesPage() {
         {services.map((svc) => {
           const isRight = svc.imageSide === 'right'
           return (
-            <section key={svc.num} id={`s${svc.num}`} style={{ background: '#0d0d0d', borderTop: '1px solid rgba(255,255,255,.06)' }}>
+            <section key={svc.num} id={`s${svc.num}`} style={{ background: '#0d0d0d', borderTop: '1px solid rgba(255,255,255,.06)', overflow: 'hidden' }}>
               <div className="svc-grid">
 
                 {/* Content — left when image is right */}
                 {!isRight && (
-                  <div className="svc-content">
+                  <div className="svc-content" style={svc.num === '01' ? { paddingTop: 'clamp(1rem, 3vw, 2rem)' } : {}}>
                     <ContentBlock svc={svc} />
                   </div>
                 )}
@@ -217,7 +220,7 @@ export default function ServicesPage() {
                 {/* Image */}
                 <div className={`svc-img${!isRight ? ' svc-img-mobile-first' : ''}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={svc.image} alt={`${svc.title} ${svc.titleEm}`} />
+                  <img src={svc.image} alt={`${svc.title} ${svc.titleEm}`} style={{ objectPosition: svc.imgPosition ?? 'center center' }} />
                   <div style={{ position: 'absolute', inset: 0, background: isRight ? 'linear-gradient(to left, transparent 55%, rgba(13,13,13,.8) 100%)' : 'linear-gradient(to right, transparent 55%, rgba(13,13,13,.8) 100%)' }} />
                   <div style={{ position: 'absolute', bottom: '1.5rem', left: '1.5rem', fontFamily: BODY, fontSize: 10, letterSpacing: '.25em', textTransform: 'uppercase', color: 'rgba(255,255,255,.3)' }}>{svc.chapter}</div>
                 </div>
@@ -281,7 +284,7 @@ function ContentBlock({ svc }: { svc: (typeof services)[number] }) {
           {svc.num}
         </span>
         <FadeIn delay={80} style={{ flex: 1, paddingTop: '.25rem' }}>
-          <h2 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(2rem, 4.5vw, 4rem)', lineHeight: .95, letterSpacing: '-0.02em', color: '#fff', textTransform: 'uppercase', margin: 0 }}>
+          <h2 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(2rem, 4.5vw, 4rem)', lineHeight: 1.05, letterSpacing: '-0.02em', color: '#fff', textTransform: 'uppercase', margin: 0 }}>
             {svc.title}<br />
             <span style={{ color: 'rgba(255,255,255,.4)', fontWeight: 900 }}>{svc.titleEm}</span>
           </h2>

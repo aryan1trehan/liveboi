@@ -126,57 +126,6 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
             <p style={{ fontFamily: BODY, fontSize: '.83rem', lineHeight: 1.75, color: 'rgba(255,255,255,.45)', fontWeight: 300, marginBottom: '1.75rem', maxWidth: 280 }}>
               A brand and growth studio. Branding, UI/UX, web, SEO, and Meta Ads, all under one roof.
             </p>
-            <p style={{ fontFamily: BODY, fontSize: 11, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,.5)', marginBottom: '.75rem' }}>
-              Growth Notes, Monthly
-            </p>
-            <form
-              onSubmit={e => e.preventDefault()}
-              style={{
-                display: 'flex',
-                alignItems: 'stretch',
-                borderRadius: '100px',
-                overflow: 'hidden',
-                border: '1px solid rgba(255,255,255,.1)',
-                background: 'rgba(255,255,255,.04)',
-                maxWidth: 300,
-              }}
-            >
-              <input
-                type="email"
-                placeholder="Enter your email..."
-                style={{
-                  flex: 1,
-                  padding: '.7rem 1.1rem',
-                  background: 'transparent',
-                  border: 'none',
-                  outline: 'none',
-                  fontFamily: BODY,
-                  fontSize: '.8rem',
-                  color: '#fff',
-                }}
-              />
-              <button
-                type="submit"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: 38,
-                  height: 38,
-                  margin: '.25rem',
-                  borderRadius: '50%',
-                  background: '#fff',
-                  border: 'none',
-                  cursor: 'pointer',
-                  flexShrink: 0,
-                  fontSize: '1rem',
-                  color: '#0d0d0d',
-                }}
-                aria-label="Subscribe"
-              >
-                ↑
-              </button>
-            </form>
           </div>
 
           {/* Main Pages */}
