@@ -109,18 +109,6 @@ const projects = [
     image2: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=900&q=85&fit=crop',
     featured: false,
   },
-  {
-    id: 'vako',
-    title: 'Vako',
-    category: 'D2C · Meta Ads',
-    year: '2025',
-    tags: ['Meta Ads'],
-    goal: 'Run profitable Meta campaigns for Vako that could scale without eroding margins, using creative strategy and data-led optimisation.',
-    result: 'Campaigns built and scaled with positive ROAS from month one. Catalogue ads and conversion retargeting performing consistently.',
-    image1: 'https://www.vakovestments.in/cdn/shop/files/VAKO_-46_1x1.jpg?v=1784924816',
-    image2: 'https://www.vakovestments.in/cdn/shop/files/VAKO_-24_1_1x1.webp?v=1747900879',
-    featured: false,
-  },
 ]
 
 const filters = ['All', 'SEO', 'Meta Ads', 'Social Media', 'Branding']
@@ -385,7 +373,7 @@ export default function ProjectsPage() {
 
       </main>
 
-      <Footer />
+      <Footer cta={false} />
     </>
   )
 }

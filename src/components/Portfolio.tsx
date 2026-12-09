@@ -831,7 +831,9 @@ export default function Portfolio() {
       {/* ALL PROJECTS button */}
       <div className="px-4 md:px-8 pb-20 pt-10">
         <Link
-          href="#"
+          href="https://seo.enhanccee.com/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-3 bg-white text-black text-sm font-black tracking-widest uppercase px-8 py-4 rounded-full hover:bg-white/90 transition-colors"
         >
           SEE ALL RECEIPTS

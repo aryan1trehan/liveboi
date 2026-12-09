@@ -1,7 +1,32 @@
 "use client";
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScZrMaG0C1gBR-eoqSv4kFNWSVhtgHDDOfTEBJ1cPhTyTDnMA/formResponse";
+
 export default function Contact() {
+  const [fields, setFields] = useState({ name: "", email: "", subject: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const set = (k: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFields((f) => ({ ...f, [k]: e.target.value }));
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    const body = new FormData();
+    body.append("entry.1718364980", fields.name);
+    body.append("entry.1874611457", fields.email);
+    body.append("entry.1418373631", fields.subject);
+    body.append("entry.1118492339", fields.message);
+    try {
+      await fetch(FORM_ACTION, { method: "POST", body, mode: "no-cors" });
+    } catch {}
+    setLoading(false);
+    setSubmitted(true);
+  }
+
   return (
     <>
       <Navbar />
@@ -46,88 +71,97 @@ export default function Contact() {
           className="relative z-10 w-full max-w-[420px] mx-4 rounded-2xl p-8"
           style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.07)" }}
         >
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/30 mb-6 text-center">
-            Start the conversation today
-          </p>
-
-          <form className="flex flex-col gap-5">
-            {/* Name */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">
-                Name
-              </label>
-              <input
-                type="text"
-                className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all"
-                style={{
-                  background: "#1a1a1a",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
-                onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
-                onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
-              />
+          {submitted ? (
+            <div className="flex flex-col items-center justify-center gap-4 py-10 text-center">
+              <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-2xl">✓</div>
+              <p className="text-white font-black text-lg tracking-wide uppercase">Message Sent</p>
+              <p className="text-white/40 text-sm">We'll get back to you within 48 hours.</p>
+              <button
+                onClick={() => { setSubmitted(false); setFields({ name: "", email: "", subject: "", message: "" }); }}
+                className="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-white/60 transition-colors"
+              >
+                Send another →
+              </button>
             </div>
+          ) : (
+            <>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-white/30 mb-6 text-center">
+                Start the conversation today
+              </p>
 
-            {/* Email */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">
-                Email Address
-              </label>
-              <input
-                type="email"
-                className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all"
-                style={{
-                  background: "#1a1a1a",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
-                onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
-                onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
-              />
-            </div>
+              <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+                {/* Name */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={fields.name}
+                    onChange={set("name")}
+                    className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all"
+                    style={{ background: "#1a1a1a", border: "1px solid rgba(255,255,255,0.06)" }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
+                  />
+                </div>
 
-            {/* Subject */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">
-                Subject
-              </label>
-              <input
-                type="text"
-                className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all"
-                style={{
-                  background: "#1a1a1a",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
-                onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
-                onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
-              />
-            </div>
+                {/* Email */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Email Address</label>
+                  <input
+                    type="email"
+                    required
+                    value={fields.email}
+                    onChange={set("email")}
+                    className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all"
+                    style={{ background: "#1a1a1a", border: "1px solid rgba(255,255,255,0.06)" }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
+                  />
+                </div>
 
-            {/* Message */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">
-                Message
-              </label>
-              <textarea
-                rows={5}
-                className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all resize-none"
-                style={{
-                  background: "#1a1a1a",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
-                onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
-                onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
-              />
-            </div>
+                {/* Subject */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Subject</label>
+                  <input
+                    type="text"
+                    required
+                    value={fields.subject}
+                    onChange={set("subject")}
+                    className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all"
+                    style={{ background: "#1a1a1a", border: "1px solid rgba(255,255,255,0.06)" }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
+                  />
+                </div>
 
-            {/* Submit */}
-            <button
-              type="submit"
-              className="w-full rounded-xl py-4 text-[11px] font-black tracking-[0.25em] uppercase text-black transition-all hover:opacity-90 active:scale-[0.98] mt-1"
-              style={{ background: "#ffffff" }}
-            >
-              Send Message
-            </button>
-          </form>
+                {/* Message */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Message</label>
+                  <textarea
+                    rows={5}
+                    required
+                    value={fields.message}
+                    onChange={set("message")}
+                    className="w-full rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-all resize-none"
+                    style={{ background: "#1a1a1a", border: "1px solid rgba(255,255,255,0.06)" }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
+                  />
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full rounded-xl py-4 text-[11px] font-black tracking-[0.25em] uppercase text-black transition-all hover:opacity-90 active:scale-[0.98] mt-1 disabled:opacity-50"
+                  style={{ background: "#ffffff" }}
+                >
+                  {loading ? "Sending..." : "Send Message"}
+                </button>
+              </form>
+            </>
+          )}
         </div>
 
         <style>{`

@@ -308,7 +308,7 @@ export default function Services() {
         {/* ALL SERVICES button */}
         <div className="px-4 md:px-8 pt-12">
           <motion.a
-            href="#"
+            href="/services"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-3 bg-white text-black text-sm font-black tracking-widest uppercase px-8 py-4 rounded-full hover:bg-white/90 transition-colors"

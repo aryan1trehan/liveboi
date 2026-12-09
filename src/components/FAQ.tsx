@@ -163,16 +163,13 @@ export default function FAQ() {
           {/* Left — sticky image placeholder */}
           <div
             className="rounded-2xl overflow-hidden md:sticky"
-            style={{
-              top: "100px",
-              aspectRatio: "3/4",
-              background: "linear-gradient(160deg, #1a1a1a 0%, #2a2a2a 100%)",
-            }}
+            style={{ top: "100px", aspectRatio: "3/4" }}
           >
-            <div className="w-full h-full flex items-end p-6">
-              {/* TODO: add founder photo as <img> here */}
-              <p className="text-white/15 text-xs uppercase tracking-widest">Aryan Trehan, Founder</p>
-            </div>
+            <img
+              src="/faq-card.webp"
+              alt="No Fluff. Just Answers."
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
           </div>
 
           {/* Right — FAQ accordion + CTA */}
