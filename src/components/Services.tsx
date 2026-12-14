@@ -85,9 +85,9 @@ function ServiceRow({ s, i }: { s: (typeof services)[0] & { href?: string }; i: 
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="grid items-center py-10 gap-6 cursor-pointer border-b border-white/[0.08]"
+        className="svc-row-grid grid items-center py-10 gap-6 cursor-pointer border-b border-white/[0.08]"
         style={{
-          gridTemplateColumns: "var(--svc-cols, 0.18fr 1fr 1fr)",
+          gridTemplateColumns: "0.18fr 1fr 1fr",
           position: "relative",
           zIndex: 30,
         }}
@@ -273,11 +273,6 @@ export default function Services() {
       className="enh-glow relative bg-[#0d0d0d] text-white"
       style={{ borderRadius: "40px", marginTop: "-40px", zIndex: 10 }}
     >
-      <style>{`
-        @media (max-width: 767px) {
-          [style*="--svc-cols"] { --svc-cols: 0.22fr 1fr !important; }
-        }
-      `}</style>
       <div className="pt-16 pb-24">
 
         {/* Marquee */}

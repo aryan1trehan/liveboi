@@ -101,6 +101,11 @@ body {
 
 /* ── Mobile responsiveness fixes ── */
 @media (max-width: 767px) {
+  /* Services component rows: collapse to 2-col (num + title, no desc) */
+  .svc-row-grid {
+    grid-template-columns: 0.22fr 1fr !important;
+  }
+
   /* Portfolio case-study cards: collapse 3-col to single col */
   .portfolio-card-body {
     grid-template-columns: 1fr !important;
@@ -116,11 +121,6 @@ body {
   /* Services page image height on mobile */
   .svc-img {
     min-height: min(40vh, 300px) !important;
-  }
-
-  /* Hero wordmark — ensure it doesn't overflow on small screens */
-  section[style*="calc(100vh"] h1 {
-    font-size: clamp(44px, 13.5vw, 180px) !important;
   }
 }
 
