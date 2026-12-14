@@ -80,7 +80,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         <div style={{ height: 1, background: 'rgba(255,255,255,.08)' }} />
 
         {/* Social pills */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '.75rem', padding: '2.5rem 0' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '.75rem', padding: '2.5rem 0' }}>
           {socials.map((s) => (
             <a
               key={s.label}
@@ -115,7 +115,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         <div style={{ height: 1, background: 'rgba(255,255,255,.08)' }} />
 
         {/* Bottom grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2.5rem', padding: '3rem 0 2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '2.5rem', padding: '3rem 0 2.5rem' }}>
 
           {/* Brand */}
           <div>

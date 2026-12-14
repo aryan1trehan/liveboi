@@ -87,7 +87,7 @@ function ServiceRow({ s, i }: { s: (typeof services)[0] & { href?: string }; i: 
         transition={{ duration: 0.7, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] }}
         className="grid items-center py-10 gap-6 cursor-pointer border-b border-white/[0.08]"
         style={{
-          gridTemplateColumns: "0.18fr 1fr 1fr",
+          gridTemplateColumns: "var(--svc-cols, 0.18fr 1fr 1fr)",
           position: "relative",
           zIndex: 30,
         }}
@@ -119,7 +119,7 @@ function ServiceRow({ s, i }: { s: (typeof services)[0] & { href?: string }; i: 
           className="flex"
           style={{
             fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
-            fontSize: "clamp(52px, 8.5vw, 130px)",
+            fontSize: "clamp(36px, 8.5vw, 130px)",
             letterSpacing: "-0.02em",
             fontWeight: 900,
             lineHeight: 1,
@@ -173,7 +173,7 @@ function ServiceRow({ s, i }: { s: (typeof services)[0] & { href?: string }; i: 
         </div>
 
         {/* Description */}
-        <p className="text-white/35 text-sm leading-relaxed max-w-[280px] justify-self-end">
+        <p className="text-white/35 text-sm leading-relaxed max-w-full md:max-w-[280px] justify-self-end hidden md:block">
           {s.desc}
         </p>
       </motion.div>
@@ -220,7 +220,7 @@ function ServiceRow({ s, i }: { s: (typeof services)[0] & { href?: string }; i: 
 const headingStyle = {
   fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
   fontWeight: 900,
-  fontSize: "clamp(72px, 18vw, 220px)" as const,
+  fontSize: "clamp(42px, 18vw, 220px)" as const,
   letterSpacing: "-0.02em",
   lineHeight: 1,
 };
@@ -273,6 +273,11 @@ export default function Services() {
       className="enh-glow relative bg-[#0d0d0d] text-white"
       style={{ borderRadius: "40px", marginTop: "-40px", zIndex: 10 }}
     >
+      <style>{`
+        @media (max-width: 767px) {
+          [style*="--svc-cols"] { --svc-cols: 0.22fr 1fr !important; }
+        }
+      `}</style>
       <div className="pt-16 pb-24">
 
         {/* Marquee */}

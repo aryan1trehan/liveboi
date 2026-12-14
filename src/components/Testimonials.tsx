@@ -43,7 +43,7 @@ const testimonials = [
 const headingStyle = {
   fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
   fontWeight: 900,
-  fontSize: "clamp(72px, 18vw, 220px)" as const,
+  fontSize: "clamp(42px, 18vw, 220px)" as const,
   letterSpacing: "-0.02em",
 };
 

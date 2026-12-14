@@ -50,7 +50,7 @@ function FlipLink({
           className="font-black uppercase leading-none flex"
           style={{
             fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
-            fontSize: "clamp(44px, 5vw, 80px)",
+            fontSize: "clamp(32px, 5vw, 80px)",
             letterSpacing: "-0.02em",
             color: "#0d0d0d",
           }}
@@ -244,7 +244,7 @@ export default function Navbar() {
             style={{
               top: "96px",
               right: "12px",
-              width: "clamp(300px, 42vw, 580px)",
+              width: "clamp(260px, 92vw, 580px)",
               maxHeight: "calc(100vh - 108px)",
               background: "#f5f5f5",
               borderRadius: "24px",

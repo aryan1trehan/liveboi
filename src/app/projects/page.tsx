@@ -201,7 +201,7 @@ export default function ProjectsPage() {
               ✦ Selected work — 40+ brands
             </p>
 
-            <h1 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(4.5rem, 16vw, 16rem)', lineHeight: .88, letterSpacing: '-0.02em', color: '#fff', textTransform: 'uppercase', marginBottom: 'clamp(2rem, 5vw, 4rem)', opacity: 0, animation: 'proj-fadeUp 1.1s ease .5s forwards' }}>
+            <h1 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(2.5rem, 16vw, 16rem)', lineHeight: .88, letterSpacing: '-0.02em', color: '#fff', textTransform: 'uppercase', marginBottom: 'clamp(2rem, 5vw, 4rem)', opacity: 0, animation: 'proj-fadeUp 1.1s ease .5s forwards' }}>
               OUR<br /><span style={{ color: 'rgba(255,255,255,.18)' }}>WORK</span>
             </h1>
 
@@ -231,7 +231,7 @@ export default function ProjectsPage() {
         {/* ── FEATURED PROJECTS ── */}
         {featured.map((p, idx) => (
           <section key={p.id} className="feat-section" style={{ borderBottom: '1px solid rgba(255,255,255,.06)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', minHeight: '85vh' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', minHeight: '85vh' }}>
 
               {/* Image — alternates side */}
               {idx % 2 === 0 && (
@@ -315,7 +315,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
             {filtered.map((p, i) => (
               <FadeIn key={p.id} delay={i * 60}>
                 <div className="proj-card">

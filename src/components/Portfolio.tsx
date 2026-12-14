@@ -85,7 +85,7 @@ function BoatCard() {
       {/* Case-study body */}
       <div
         className="flex-1 grid min-h-0"
-        style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
+        className="portfolio-card-body" style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
       >
         {/* Left — brand + quote */}
         <div className="flex flex-col justify-between pb-4 pr-3" style={{ borderRight: "1px solid rgba(255,255,255,0.06)" }}>
@@ -230,7 +230,7 @@ function AstrotalkCard() {
       {/* Case-study body */}
       <div
         className="flex-1 grid min-h-0"
-        style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
+        className="portfolio-card-body" style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
       >
         {/* Left — brand + quote */}
         <div className="flex flex-col justify-between pb-4 pr-3" style={{ borderRight: "1px solid rgba(255,107,0,0.12)" }}>
@@ -386,7 +386,7 @@ function RangatCard() {
       {/* Case-study body */}
       <div
         className="flex-1 grid min-h-0"
-        style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
+        className="portfolio-card-body" style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
       >
         {/* Left — brand + quote */}
         <div className="flex flex-col justify-between pb-4 pr-3" style={{ borderRight: `1px solid rgba(106,155,82,0.1)` }}>
@@ -546,7 +546,7 @@ function VsureCard() {
       {/* Case-study body */}
       <div
         className="flex-1 grid min-h-0"
-        style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
+        className="portfolio-card-body" style={{ gridTemplateColumns: "1fr 1.3fr 1fr", padding: "1.25rem 1.25rem 0" }}
       >
         {/* Left — brand + quote */}
         <div className="flex flex-col justify-between pb-4 pr-3" style={{ borderRight: "1px solid rgba(139,127,245,0.1)" }}>

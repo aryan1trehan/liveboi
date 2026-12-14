@@ -50,7 +50,7 @@ export default function Contact() {
                     key={i}
                     className="inline-flex items-center gap-6 pr-12 font-black uppercase"
                     style={{
-                      fontSize: "clamp(60px, 10vw, 130px)",
+                      fontSize: "clamp(36px, 10vw, 130px)",
                       letterSpacing: "-0.02em",
                       fontFamily: "var(--font-barlow-condensed), Arial Narrow, Arial, sans-serif",
                       color: "rgba(255,255,255,0.06)",

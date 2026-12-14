@@ -170,7 +170,7 @@ export default function ServicesPage() {
             ✦ Enhanccee — Six Disciplines
           </p>
 
-          <h1 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(4rem, 14vw, 14rem)', lineHeight: .92, letterSpacing: '-0.02em', color: '#fff', marginBottom: 'clamp(1.5rem, 4vw, 3rem)', opacity: 0, animation: 'svc-fadeUp 1.1s ease .5s forwards', textTransform: 'uppercase' }}>
+          <h1 style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(2.5rem, 14vw, 14rem)', lineHeight: .92, letterSpacing: '-0.02em', color: '#fff', marginBottom: 'clamp(1.5rem, 4vw, 3rem)', opacity: 0, animation: 'svc-fadeUp 1.1s ease .5s forwards', textTransform: 'uppercase' }}>
             OUR<br />SERVICES
           </h1>
 
